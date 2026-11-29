@@ -1,4 +1,4 @@
-package fr.galaxaris.ruralien;
+package fr.galaxaris.ruranode;
 
 import com.getcapacitor.BridgeActivity;
 

@@ -1,18 +1,18 @@
-<img src="src/assets/hero.png" alt="RuraLien logo" width="64" height="64" />
+<img src="src/assets/hero.png" alt="RuraNode logo" width="64" height="64" />
 
 [Readme](README.md) | [Setup](SETUP.md) | [License](LICENSE.md)
 
-# Application RuraLien - v0.1.0-Beta
+# Application RuraNode - v0.1.0-Beta
 
 Application de communication hors-réseau pour les zones rurales, développé par **Galaxaris**.
-Couplé au Module RuraLien, utilisant un boîtier LoRa (ESP32), il permet de créer un réseau local maillé pour communiquer sans dépendre d'Internet (zones blanches, montagne, festivals, camps scouts, situations d'urgence).
+Couplé au Module RuraNode, utilisant un boîtier LoRa (ESP32), il permet de créer un réseau local maillé pour communiquer sans dépendre d'Internet (zones blanches, montagne, festivals, camps scouts, situations d'urgence).
 
 ---
 
 
 ## Télécharger !
 
-L'application RuraLien est encore en cours de développement. Elle sera disponible sur le **Play Store** (Android), en **application Web**, **iOS** et **Desktop** (Windows/Mac/Linux).
+L'application RuraNode est encore en cours de développement. Elle sera disponible sur le **Play Store** (Android), en **application Web**, **iOS** et **Desktop** (Windows/Mac/Linux).
 
 Pour tester l'application, suivez le mini-guide dans la section [**Compilation & Test (Développeur)**](#compilation--test-développeur) ci-dessous, ou consultez le fichier **[SETUP.md](./SETUP.md)** pour les détails complets.
 
@@ -34,8 +34,8 @@ Le projet Vue, Tailwind et le dossier natif `android/` sont déjà configurés d
 *(Le dossier `node_modules/` n'est pas sur Git, il faut le régénérer après le clone)* :
 
 ```shell
-git clone https://github.com/galaxaris/ruralien.git
-cd ruralien
+git clone https://github.com/galaxaris/ruranode.git
+cd ruranode
 npm install
 ```
 
@@ -85,4 +85,4 @@ Visitez notre site ou notre GitHub pour découvrir nos autres projets :
 
 ## Contact
 
-Si vous avez une question ou un retour à propos de RuraLien, vous pouvez nous contacter. Nous serons toujours ravis de répondre ! [Contactez-nous](mailto:contact@galaxaris.fr?subject=RuraLien%20-%20Demande%20d'information)
+Si vous avez une question ou un retour à propos de RuraNode, vous pouvez nous contacter. Nous serons toujours ravis de répondre ! [Contactez-nous](mailto:contact@galaxaris.fr?subject=RuraNode%20-%20Demande%20d'information)

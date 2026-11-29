@@ -27,7 +27,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/galaxaris/ruralien:latest
+          tags: ghcr.io/galaxaris/ruranode:latest
 
       - name: Déclencher la mise à jour sur Portainer
         run: curl -X POST "${{ secrets.PORTAINER_WEBHOOK_URL }}"    

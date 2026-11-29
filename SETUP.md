@@ -1,13 +1,13 @@
-<img src="src/assets/hero.png" alt="RuraLien logo" width="64" height="64" />
+<img src="src/assets/hero.png" alt="RuraNode logo" width="64" height="64" />
 
 [Readme](README.md) | [Setup](SETUP.md) | [License](LICENSE.md)
 
 ---
 
-# Application RuraLien — Guide de Setup & Workflow (Vue 3 + Capacitor)
+# Application RuraNode — Guide de Setup & Workflow (Vue 3 + Capacitor)
 
 Application de communication hors-réseau pour les zones rurales, développé par **Galaxaris**.
-Couplé au Module RuraLien, utilisant un boîtier LoRa (ESP32), il permet de créer un réseau local maillé pour communiquer sans dépendre d'Internet (zones blanches, montagne, festivals, camps scouts, situations d'urgence).
+Couplé au Module RuraNode, utilisant un boîtier LoRa (ESP32), il permet de créer un réseau local maillé pour communiquer sans dépendre d'Internet (zones blanches, montagne, festivals, camps scouts, situations d'urgence).
 
 > **Architecture retenue :** Un **code unique** en **Vue 3 + TypeScript + Vite**, encapsulé dans **Capacitor** pour Android (cible principale) et iOS, déployable tel quel sur le **Web** et empaquetable en logiciel Desktop via **Electron**.
 
@@ -45,7 +45,7 @@ Couplé au Module RuraLien, utilisant un boîtier LoRa (ESP32), il permet de cr�
      ```shell
      java -version   # Doit afficher la version 21
      ```
-* **Un câble USB + Smartphone Android** *(fortement recommandé pour RuraLien)* : l'émulateur PC ne gère pas le vrai Bluetooth BLE vers l'ESP32.
+* **Un câble USB + Smartphone Android** *(fortement recommandé pour RuraNode)* : l'émulateur PC ne gère pas le vrai Bluetooth BLE vers l'ESP32.
   * **Activer le débogage USB :** *Paramètres > À propos du téléphone (About Phone) > Informations logicielles (Software Information)* $\rightarrow$ tapez **7 fois** sur *Numéro de build (Build Number)*. Revenez dans *Paramètres > Options pour les développeurs (Developer options)* $\rightarrow$ activez **Débogage USB (USB debugging)**.
 
 ### Extensions recommandées
@@ -69,10 +69,10 @@ Couplé au Module RuraLien, utilisant un boîtier LoRa (ESP32), il permet de cr�
 ### Étape A : Initialiser Vue + Vite + TypeScript
 ```shell
 # 1. Créer le projet (choisir Framework: Vue, Variant: TypeScript)
-npm create vite@latest ruralien
+npm create vite@latest ruranode
 
 # 2. Entrer dans le dossier et installer les dépendances
-cd ruralien
+cd ruranode
 npm install
 ```
 
@@ -97,9 +97,9 @@ Dans `src/style.css`, **supprimez tout le CSS par défaut de Vite** et remplacez
 @import "tailwindcss";
 
 @theme {
-  /* Exemple de couleurs personnalisées RuraLien */
-  --color-ruralien: #14919B;
-  --color-ruralien-dark: #0B5563;
+  /* Exemple de couleurs personnalisées RuraNode */
+  --color-ruranode: #14919B;
+  --color-ruranode-dark: #0B5563;
 }
 ```
 *(Astuce : si vous préférez écrire du Vanilla CSS isolé dans un composant, utilisez simplement `<style scoped>` dans le fichier `.vue`, sans contrainte).*
@@ -114,7 +114,7 @@ npm install -D @capacitor/cli @capacitor/assets
 npm install @capacitor/app @capacitor/preferences dexie
 
 # 3. Initialiser Capacitor
-# (App Name: RuraLien | App ID: com.galaxaris.ruralien | Web asset dir: dist)
+# (App Name: RuraNode | App ID: com.galaxaris.ruranode | Web asset dir: dist)
 npx cap init
 
 # 4. Désactiver la télémétrie Capacitor
@@ -142,7 +142,7 @@ Ajoutez ces scripts dans la section `"scripts"` de `package.json` (l'onglet **NP
 ## 3. Structure recommandée du projet
 
 ```text
-ruralien/
+ruranode/
 ├── assets/                  # Source logo.png (1024x1024) pour générer les icônes Android/iOS
 ├── public/                  # Fichiers copiés TEL QUEL à la racine de dist/ (sans traitement)
 │   └── .htaccess            # Règles Apache pour Vue Router (ignoré automatiquement par Android)
@@ -230,7 +230,7 @@ npm run dev
 
 ### 4. Inspecter les bugs (Console & Logs)
 * **Logs natifs Android / Plugins :** Onglet **Logcat** tout en bas d'Android Studio.
-* **Console WebView en direct (`chrome://inspect`) :** Pendant que l'appli tourne sur le téléphone en USB, ouvrez Google Chrome sur Windows et tapez **`chrome://inspect/#devices`**. Cliquez sur **inspect** sous votre application RuraLien pour obtenir toute la DevTools Chrome (Console JS, CSS, réseau, IndexedDB) en direct sur le téléphone !
+* **Console WebView en direct (`chrome://inspect`) :** Pendant que l'appli tourne sur le téléphone en USB, ouvrez Google Chrome sur Windows et tapez **`chrome://inspect/#devices`**. Cliquez sur **inspect** sous votre application RuraNode pour obtenir toute la DevTools Chrome (Console JS, CSS, réseau, IndexedDB) en direct sur le téléphone !
 
 ---
 
@@ -273,7 +273,7 @@ Capacitor 8 active par défaut l'affichage bord-à-bord sous la barre de statut 
    npx @capacitor/assets generate --android --iconBackgroundColor '#14919B' --splashBackgroundColor '#14919B'
    ```
 
-### E. Liens Profonds / Deep Links (ex : `https://ruralien.app/r/BP-4F7K`)
+### E. Liens Profonds / Deep Links (ex : `https://ruranode.app/r/BP-4F7K`)
 Permet d'ouvrir directement l'app sur la bonne page quand on clique sur un lien d'invitation :
 1. **Dans `android/app/src/main/AndroidManifest.xml`** (à l'intérieur de `<activity android:name=".MainActivity">`) :
    ```xml
@@ -281,11 +281,11 @@ Permet d'ouvrir directement l'app sur la bonne page quand on clique sur un lien 
      <action android:name="android.intent.action.VIEW" />
      <category android:name="android.intent.category.DEFAULT" />
      <category android:name="android.intent.category.BROWSABLE" />
-     <data android:scheme="https" android:host="ruralien.app" android:pathPrefix="/r/" />
+     <data android:scheme="https" android:host="ruranode.app" android:pathPrefix="/r/" />
    </intent-filter>
    ```
-   *(Astuce de test hors-ligne/sans domaine : utilisez un schéma personnalisé `android:scheme="ruralien"` pour tester `ruralien://r/BP-4F7K` sans serveur).*
-2. **Sur votre serveur Web :** publiez le fichier `https://ruralien.app/.well-known/assetlinks.json` contenant le package ID et l'empreinte SHA-256 de votre clé de signature Android.
+   *(Astuce de test hors-ligne/sans domaine : utilisez un schéma personnalisé `android:scheme="ruranode"` pour tester `ruranode://r/BP-4F7K` sans serveur).*
+2. **Sur votre serveur Web :** publiez le fichier `https://ruranode.app/.well-known/assetlinks.json` contenant le package ID et l'empreinte SHA-256 de votre clé de signature Android.
 3. **Dans votre code Vue (`src/App.vue`) :**
    ```typescript
    import { App } from '@capacitor/app'
@@ -393,7 +393,7 @@ Permet d'ouvrir directement l'app sur la bonne page quand on clique sur un lien 
    npx @capacitor/assets generate --ios
    ```
 3. **Permissions obligatoires dans `ios/App/App/Info.plist`** (sinon crash immédiat à l'appel du Bluetooth ou de la Caméra) :
-   * `NSBluetoothAlwaysUsageDescription` *(ex : "Connexion au boîtier RuraLien LoRa")*
+   * `NSBluetoothAlwaysUsageDescription` *(ex : "Connexion au boîtier RuraNode LoRa")*
    * `NSCameraUsageDescription` *(ex : "Scanner le QR Code d'un réseau")*
 4. Dans **Xcode**, sélectionnez votre équipe de signature (*Signing & Capabilities*), branchez l'iPhone ou choisissez un simulateur, puis **▶ Run** (ou **Product > Archive** pour envoyer sur TestFlight / App Store).
 5. À chaque mise à jour du code Vue : `npm run build && npx cap sync ios`.
@@ -402,7 +402,7 @@ Permet d'ouvrir directement l'app sur la bonne page quand on clique sur un lien 
 
 ## 11. Portabilité Desktop (Windows / Linux / macOS via Electron)
 
-Pour transformer votre dossier `dist/` en véritable logiciel `.exe` / `.AppImage` / `.dmg` (utile par exemple pour un poste de secours ou une caserne relié en USB-C au boîtier RuraLien) :
+Pour transformer votre dossier `dist/` en véritable logiciel `.exe` / `.AppImage` / `.dmg` (utile par exemple pour un poste de secours ou une caserne relié en USB-C au boîtier RuraNode) :
 
 > **Note :** Bien qu'il existe un plugin communautaire (`@capacitor-community/electron`), il est souvent en retard sur les versions majeures de Capacitor. Encapsuler directement votre dossier `dist/` dans un wrapper **Electron** propre est plus fiable et maintenable.
 

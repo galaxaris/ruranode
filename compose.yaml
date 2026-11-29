@@ -1,7 +1,7 @@
 services:
-  ruralien-web:
-    image: ghcr.io/galaxaris/ruralien:latest
-    container_name: ruralien-web
+  ruranode-web:
+    image: ghcr.io/galaxaris/ruranode:latest
+    container_name: ruranode-web
     restart: unless-stopped
     ports:
       - "3081:80"

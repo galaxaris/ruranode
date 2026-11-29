@@ -23,8 +23,8 @@ function incrementCount(n=1) {
       <img :src="heroImg" class="base" width="170" height="170" alt="" />
     </div>
     <div>
-      <h1>RuraLien</h1>
-      <p>Welcome to the RuraLien app <span class="version-info">- v0.1.0-Beta</span></p>
+      <h1>RuraNode</h1>
+      <p>Welcome to the RuraNode app <span class="version-info">- v0.1.0-Beta</span></p>
     </div>
     <button type="button" class="counter" @click="incrementCount()">
       Count is {{ count }}

@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'fr.galaxaris.ruralien',
-  appName: 'RuraLien',
+  appId: 'fr.galaxaris.ruranode',
+  appName: 'RuraNode',
   webDir: 'dist'
 };
 
